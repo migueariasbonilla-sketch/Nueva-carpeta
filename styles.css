@@ -1,0 +1,108 @@
+:root {
+    --rosa: #FF4D6D;
+    --rosa-claro: #FF8FA3;
+    --rosa-medio: #FF6B88;
+    --blanco: #FFFFFF;
+    --gris-claro: #F2F2F2;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--gris-claro);
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #FF4D6D, #FF8FA3);
+    color: var(--blanco);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header img {
+    height: 90px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    margin: 5px 0;
+    font-size: 2.5em;
+}
+
+header p {
+    font-style: italic;
+    margin: 0;
+    font-size: 1.2em;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Secciones */
+.section {
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: transform 0.5s, box-shadow 0.3s;
+}
+
+.section h2 {
+    margin: 0;
+    padding: 20px;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(135deg, #FF8FA3, #FF6B88);
+    color: var(--blanco);
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.section h2:hover {
+    background: linear-gradient(135deg, #FF6B88, #FF4D6D);
+}
+
+.section h2::after {
+    content: '+';
+    position: absolute;
+    right: 20px;
+    font-size: 1.5em;
+    transition: transform 0.3s;
+}
+
+.section.active h2::after {
+    transform: rotate(45deg);
+}
+
+/* Zigzag creativo */
+.zigzag-left {
+    transform: translateX(0);
+}
+
+.zigzag-right {
+    transform: translateX(50px);
+    background: linear-gradient(135deg, #FFE6EC, #FFD1D9);
+}
+
+/* Contenido desplegable */
+.content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease, padding 0.6s ease;
+    padding: 0 20px;
+    background: #fff0f5;
+}
+
+.section.active .content {
+    padding: 20px;
+}
+

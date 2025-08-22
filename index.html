@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strawberry Kiss</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <img src="logo labial.png" alt="Imagen" 
+     style="width:200px; height:auto; cursor:pointer;" 
+     onclick="window.open(this.src)">
+
+    <h1>Strawberry Kiss</h1>
+    <p>Brillando con naturalidad y color</p>
+</header>
+
+<div class="container">
+    <div class="section zigzag-left">
+        <h2><i class="fa-solid fa-star"></i> Misión</h2>
+        <div class="content">
+            <p>
+                En Strawberry Kiss nos dedicamos a desarrollar productos cosméticos innovadores y seguros, enfocados en el cuidado integral de los labios. Nuestro gloss hidratante de fresa combina ingredientes naturales y funcionales, ofreciendo hidratación profunda, brillo intenso y un color atractivo. Nos comprometemos a cumplir con los más altos estándares de calidad y regulaciones vigentes, garantizando productos confiables que promuevan la belleza saludable y el bienestar de nuestros clientes.
+            </p>
+        </div>
+    </div>
+
+    <div class="section zigzag-right">
+        <h2><i class="fa-solid fa-eye"></i> Visión</h2>
+        <div class="content">
+            <p>
+                Nuestra visión es consolidarnos como la marca líder en cosmética natural para el cuidado de los labios, reconocida por la eficacia, innovación y seguridad de nuestros productos. Buscamos inspirar a las personas a resaltar su belleza de manera saludable, convirtiendo a Strawberry Kiss en sinónimo de calidad, creatividad y confianza en el mercado nacional e internacional.
+            </p>
+        </div>
+    </div>
+
+    <div class="section zigzag-left">
+        <h2><i class="fa-solid fa-heart"></i> Valores</h2>
+        <div class="content">
+            <p>
+                <strong>Seguridad:</strong> Garantizamos que cada producto cumpla con las normativas locales e internacionales, asegurando la protección y bienestar de nuestros consumidores.<br><br>
+                <strong>Naturalidad:</strong> Priorizamos ingredientes de origen natural que aporten beneficios reales, respetando la armonía entre belleza y salud.<br><br>
+                <strong>Innovación:</strong> Nos esforzamos por crear fórmulas únicas y efectivas que destaquen en el mercado por su calidad y experiencia sensorial.<br><br>
+                <strong>Compromiso con el cliente:</strong> Escuchamos y entendemos las necesidades de nuestros consumidores, ofreciendo productos que superen sus expectativas y generen confianza.<br><br>
+                <strong>Sostenibilidad:</strong> Adoptamos prácticas responsables en la selección de ingredientes, producción y empaque, contribuyendo al cuidado del medio ambiente y al desarrollo sostenible.<br><br>
+                <strong>Transparencia:</strong> Informamos claramente sobre los componentes y beneficios de nuestros productos, fomentando una relación honesta y confiable con nuestros clientes.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+        const header = section.querySelector('h2');
+        header.addEventListener('click', () => {
+            sections.forEach(s => {
+                if (s !== section) {
+                    s.classList.remove('active');
+                    s.querySelector('.content').style.maxHeight = null;
+                }
+            });
+
+            section.classList.toggle('active');
+            const content = section.querySelector('.content');
+            if (section.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
